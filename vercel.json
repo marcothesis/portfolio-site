@@ -2,14 +2,25 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "redirects": [
     {
-      "source": "/:path*",
+      "source": "/",
       "has": [
         {
           "type": "host",
           "value": "portfolio-site-pi-fawn.vercel.app"
         }
       ],
-      "destination": "https://www.marcothesis.com/:path*",
+      "destination": "https://www.marcothesis.com/",
+      "permanent": true
+    },
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "portfolio-site-pi-fawn.vercel.app"
+        }
+      ],
+      "destination": "https://www.marcothesis.com/$1",
       "permanent": true
     }
   ],
