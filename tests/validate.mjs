@@ -132,11 +132,14 @@ test('SEO, Open Graph, Twitter Card, JSON-LD, and crawl files are complete and c
   assert.ok(types.has('Person'), 'JSON-LD must include Person');
   const person = ld['@graph'].find((n) => n['@type'] === 'Person');
   assert.equal(person.url, CANONICAL);
+  assert.equal(person.email, 'mailto:marcus@marcothesis.com');
   assert.ok(Array.isArray(person.sameAs) && person.sameAs.some((u) => u.includes('linkedin.com/in/marcustkh')));
+  assert.match(html, /href="mailto:marcus@marcothesis\.com"/);
 
   assert.match(read('robots.txt'), /Sitemap:\s*https:\/\/www\.marcothesis\.com\/sitemap\.xml/);
   assert.match(read('sitemap.xml'), /<loc>https:\/\/www\.marcothesis\.com\/<\/loc>/);
   assert.match(read('llms.txt'), /https:\/\/www\.marcothesis\.com\//);
+  assert.match(read('llms.txt'), /marcus@marcothesis\.com/);
 });
 
 test('accessibility markup and progressive enhancement guarantees hold', () => {
