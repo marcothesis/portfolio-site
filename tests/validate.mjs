@@ -180,14 +180,18 @@ test('vercel.json security headers, redirect, and exact inline-script CSP SHA-25
   const vercel = JSON.parse(read('vercel.json'));
   const html = read('index.html');
 
-  const aliasRedirect = (vercel.redirects || []).find(
-    (r) =>
-      r.permanent === true &&
-      Array.isArray(r.has) &&
-      r.has.some((h) => h.type === 'host' && h.value === 'portfolio-site-pi-fawn.vercel.app')
-  );
-  assert.ok(aliasRedirect, 'vercel.json must permanently redirect portfolio-site-pi-fawn.vercel.app');
-  assert.equal(aliasRedirect.destination, 'https://www.marcothesis.com/:path*');
+  const hasAliasHost = (r) =>
+    r.permanent === true &&
+    Array.isArray(r.has) &&
+    r.has.some((h) => h.type === 'host' && h.value === 'portfolio-site-pi-fawn.vercel.app');
+
+  const rootRedirect = (vercel.redirects || []).find((r) => hasAliasHost(r) && r.source === '/');
+  assert.ok(rootRedirect, 'vercel.json must permanently redirect root / on portfolio-site-pi-fawn.vercel.app');
+  assert.equal(rootRedirect.destination, 'https://www.marcothesis.com/');
+
+  const pathRedirect = (vercel.redirects || []).find((r) => hasAliasHost(r) && r.source === '/(.*)');
+  assert.ok(pathRedirect, 'vercel.json must permanently redirect subpaths on portfolio-site-pi-fawn.vercel.app');
+  assert.equal(pathRedirect.destination, 'https://www.marcothesis.com/$1');
 
   const globalHeadersRule = (vercel.headers || []).find((h) => h.source === '/(.*)');
   assert.ok(globalHeadersRule, 'vercel.json must define global security headers');
