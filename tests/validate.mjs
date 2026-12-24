@@ -142,8 +142,36 @@ test('SEO, Open Graph, Twitter Card, JSON-LD, and crawl files are complete and c
   assert.match(llms, /https:\/\/www\.marcothesis\.com\//);
   assert.match(llms, /marcus@marcothesis\.com/);
   assert.match(llms, /2-Week Commercial Growth Audit/);
+  assert.match(llms, /S\$2,500/);
+  assert.match(llms, /14 calendar days/);
+  assert.match(llms, /S\$3,500\/mo/);
+  assert.match(llms, /3-month minimum/);
+  assert.match(llms, /billed monthly in advance/);
   assert.match(llms, /doorfront\.studio/);
-  assert.match(llms, /SGD \$4,500/);
+  assert.match(llms, /S\$4,500/);
+  assert.match(llms, /S\$7,500/);
+  assert.match(llms, /prohibited patient testimonials/);
+
+  // Mirror key public offer & ICP facts in rendered index.html
+  assert.match(html, /2-Week Commercial Growth Audit/);
+  assert.match(html, /S\$2,500/);
+  assert.match(html, /S\$3,500\/mo/);
+  assert.match(html, /doorfront\.studio/);
+  assert.match(html, /S\$4,500/);
+  assert.match(html, /S\$7,500/);
+
+  // Negative leak guardrails: internal-only pricing, pilots, and partner terms must never be published
+  const leakPatterns = [
+    /1,800/,
+    /Founding Pilot/i,
+    /Founding Client Floor/i,
+    /Non-Compete/i,
+    /\bAlnico\b/i,
+  ];
+  for (const re of leakPatterns) {
+    assert.doesNotMatch(llms, re, `llms.txt must not leak internal term matching ${re}`);
+    assert.doesNotMatch(html, re, `index.html must not leak internal term matching ${re}`);
+  }
 });
 
 test('accessibility markup and progressive enhancement guarantees hold', () => {
