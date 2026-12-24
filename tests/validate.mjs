@@ -138,8 +138,12 @@ test('SEO, Open Graph, Twitter Card, JSON-LD, and crawl files are complete and c
 
   assert.match(read('robots.txt'), /Sitemap:\s*https:\/\/www\.marcothesis\.com\/sitemap\.xml/);
   assert.match(read('sitemap.xml'), /<loc>https:\/\/www\.marcothesis\.com\/<\/loc>/);
-  assert.match(read('llms.txt'), /https:\/\/www\.marcothesis\.com\//);
-  assert.match(read('llms.txt'), /marcus@marcothesis\.com/);
+  const llms = read('llms.txt');
+  assert.match(llms, /https:\/\/www\.marcothesis\.com\//);
+  assert.match(llms, /marcus@marcothesis\.com/);
+  assert.match(llms, /2-Week Commercial Growth Audit/);
+  assert.match(llms, /doorfront\.studio/);
+  assert.match(llms, /SGD \$4,500/);
 });
 
 test('accessibility markup and progressive enhancement guarantees hold', () => {
