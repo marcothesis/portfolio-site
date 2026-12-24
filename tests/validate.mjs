@@ -91,6 +91,38 @@ test('required files exist and internal preview artifacts are removed', () => {
     assert.ok(fs.existsSync(path.join(ROOT, rel)), `Missing required file: ${rel}`);
   }
   assert.equal(fs.existsSync(path.join(ROOT, 'assets/preview.html')), false, 'assets/preview.html must not be deployed');
+  assert.ok(fs.existsSync(path.join(ROOT, '.vercelignore')), 'Missing required file: .vercelignore');
+
+  // Fail-closed Vercel deploy surface: every non-public root entry must be excluded in .vercelignore
+  const allowedRoot = new Set([
+    'index.html',
+    'styles.css',
+    'main.js',
+    'robots.txt',
+    'sitemap.xml',
+    'llms.txt',
+    'assets',
+    'vercel.json',
+    '.gitignore',
+    '.vercelignore',
+    '.git',
+    '.DS_Store',
+    '.vercel',
+    'node_modules',
+  ]);
+  const vercelIgnoreEntries = new Set(
+    read('.vercelignore')
+      .split(/\r?\n/)
+      .map((line) => line.trim().replace(/^\//, '').replace(/\/$/, ''))
+      .filter((line) => line && !line.startsWith('#'))
+  );
+  for (const entry of fs.readdirSync(ROOT)) {
+    if (allowedRoot.has(entry) || entry.endsWith('.log')) continue;
+    assert.ok(
+      vercelIgnoreEntries.has(entry),
+      `Non-public root entry "${entry}" must be excluded in .vercelignore`
+    );
+  }
 });
 
 test('local asset links in index.html resolve to existing files and images have valid dimensions', () => {

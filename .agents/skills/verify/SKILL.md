@@ -13,7 +13,7 @@ Run these checks before opening or updating any PR in this repository (merging t
 node --test tests/validate.mjs
 ```
 
-Validates required files (and absence of internal preview artifacts), canonical URLs, Open Graph/Twitter metadata, `Person`/`WebSite` JSON-LD, `llms.txt` parity, `vercel.json` CSP inline-script SHA-256 hash and redirect/headers, PNG dimensions, WCAG AA light/dark contrast, and `main.js` theme/accordion behavior.
+Validates required files (and absence of internal preview artifacts), fail-closed `.vercelignore` exclusion of all non-public root entries, canonical URLs, Open Graph/Twitter metadata, `Person`/`WebSite` JSON-LD, `llms.txt` parity and leak guardrails, `vercel.json` CSP inline-script SHA-256 hash and redirect/headers, PNG dimensions, WCAG AA light/dark contrast, and `main.js` theme/accordion behavior.
 
 ## 2. Agent Config, Verify Skill Parity & Deploy Hygiene
 
