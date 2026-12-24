@@ -182,23 +182,34 @@ test('SEO, Open Graph, Twitter Card, JSON-LD, and crawl files are complete and c
   assert.match(llms, /doorfront\.studio/);
   assert.match(llms, /S\$4,500/);
   assert.match(llms, /S\$7,500/);
+  assert.match(llms, /Growth & AI Visibility Care at S\$350\/mo, cancel anytime/);
+  assert.match(llms, /On-Demand Seasonal Refresh at S\$850\/sprint/);
   assert.match(llms, /prohibited patient testimonials/);
+  assert.doesNotMatch(llms, /(?:https?:)?\/\/(?:www\.)?doorfront\.studio/i, 'llms.txt must keep doorfront.studio plain text until live');
 
   // Mirror key public offer & ICP facts in rendered index.html
   assert.match(html, /2-Week Commercial Growth Audit/);
   assert.match(html, /S\$2,500/);
+  assert.match(html, /within 14 calendar days of the Day-14 walkthrough/);
   assert.match(html, /S\$3,500\/mo/);
+  assert.match(html, /billed monthly in advance/);
   assert.match(html, /doorfront\.studio/);
   assert.match(html, /S\$4,500/);
   assert.match(html, /S\$7,500/);
+  assert.match(html, /Growth &amp; AI Visibility Care at S\$350\/mo \(cancel anytime\)/);
+  assert.match(html, /On-Demand Seasonal Refresh at S\$850\/sprint/);
+  assert.doesNotMatch(html, /href\s*=\s*["']?(?:(?:https?:)?\/\/)?(?:www\.)?doorfront\.studio/i, 'index.html must not link doorfront.studio until live');
 
-  // Negative leak guardrails: internal-only pricing, pilots, and partner terms must never be published
+  // Negative leak & retired-pricing guardrails: internal-only pricing, pilots, partner terms, and retired rates must never be published
   const leakPatterns = [
     /1,800/,
+    /\b1800\b/,
+    /(?<![\d,])250\/mo/i,
     /Founding Pilot/i,
     /Founding Client Floor/i,
     /Non-Compete/i,
     /\bAlnico\b/i,
+    /\bsidecar\b/i,
   ];
   for (const re of leakPatterns) {
     assert.doesNotMatch(llms, re, `llms.txt must not leak internal term matching ${re}`);
