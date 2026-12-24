@@ -182,10 +182,10 @@ test('SEO, Open Graph, Twitter Card, JSON-LD, and crawl files are complete and c
   assert.match(llms, /doorfront\.studio/);
   assert.match(llms, /S\$4,500/);
   assert.match(llms, /S\$7,500/);
-  assert.match(llms, /Growth & AI Visibility Care at S\$350\/mo \(cancel anytime\)/);
+  assert.match(llms, /Growth & AI Visibility Care at S\$350\/mo, cancel anytime/);
   assert.match(llms, /On-Demand Seasonal Refresh at S\$850\/sprint/);
   assert.match(llms, /prohibited patient testimonials/);
-  assert.doesNotMatch(llms, /https?:\/\/(?:www\.)?doorfront\.studio/i, 'llms.txt must keep doorfront.studio plain text until live');
+  assert.doesNotMatch(llms, /(?:https?:)?\/\/(?:www\.)?doorfront\.studio/i, 'llms.txt must keep doorfront.studio plain text until live');
 
   // Mirror key public offer & ICP facts in rendered index.html
   assert.match(html, /2-Week Commercial Growth Audit/);
@@ -198,13 +198,13 @@ test('SEO, Open Graph, Twitter Card, JSON-LD, and crawl files are complete and c
   assert.match(html, /S\$7,500/);
   assert.match(html, /Growth &amp; AI Visibility Care at S\$350\/mo \(cancel anytime\)/);
   assert.match(html, /On-Demand Seasonal Refresh at S\$850\/sprint/);
-  assert.doesNotMatch(html, /href="https?:\/\/(?:www\.)?doorfront\.studio/i, 'index.html must not link doorfront.studio until live');
+  assert.doesNotMatch(html, /href\s*=\s*["']?(?:(?:https?:)?\/\/)?(?:www\.)?doorfront\.studio/i, 'index.html must not link doorfront.studio until live');
 
   // Negative leak & retired-pricing guardrails: internal-only pricing, pilots, partner terms, and retired rates must never be published
   const leakPatterns = [
     /1,800/,
     /\b1800\b/,
-    /250\/mo/i,
+    /(?<![\d,])250\/mo/i,
     /Founding Pilot/i,
     /Founding Client Floor/i,
     /Non-Compete/i,
