@@ -2,13 +2,10 @@
 
 > Independent marketing strategist and fractional CMO based in Singapore, working across Singapore and APAC on marketing strategy, consumer intelligence, commercial growth systems, and AI discovery readiness.
 
-## Canonical Profile & Contact
-- [Marcus Tan (marcothesis) Home](https://www.marcothesis.com/): Portfolio, Singapore SME fractional CMO advisory, and APAC case studies.
-- [LinkedIn Profile](https://www.linkedin.com/in/marcustkh/): Career history and direct messaging.
 - **Location:** Singapore (APAC)
 - **Contact:** marcus@marcothesis.com
 
-## Current Focus, ICP & Engagement Paths
+### Current Focus, ICP & Engagement Paths
 
 - **Fractional CMO & Growth Advisory (Singapore SMEs / APAC):**
   - *Best fit:* Founders, MDs, and Commercial Directors at established Singapore SMEs (typically S$2M–S$15M revenue, already spending on paid ads, agencies, or marketing staff) and select APAC B2B/consumer brands looking to diagnose acquisition and conversion bottlenecks, sharpen commercial positioning, and turn marketing spend into accountable operating systems.
@@ -19,8 +16,16 @@
   - *Scope & starting bands:* Full Customer-Ready & Agent-Ready website rebuild plus owned Google Business Profile and Bing Places cleanup (S$4,500–S$6,500 Core rebuild in 3–4 weeks; S$7,500–S$10,000+ Flagship rebuild with Apple Business Connect and portal alignment in 4–6 weeks; optional Growth & AI Visibility Care at S$350/mo, cancel anytime, or On-Demand Seasonal Refresh at S$850/sprint).
   - *Boundaries:* Strictly owned-website and owned-profile execution (no third-party PR pitching, prohibited patient testimonials, or before-and-after ad hype).
 
-## Selected Career Case Studies
+### Selected Career Case Studies
 
 1. **Making Data Sell — Mastercard Advisors (Data & Services):** Led three concurrent recurring B2B research programs across 5 APAC markets (India, Malaysia, Singapore, Hong Kong, Australia) with ~30 regional team members, supporting $2M+ in consulting revenue.
 2. **Building a Health Chatbot from Zero — MSD Gardasil 9 (Ogilvy Singapore):** Scoped, designed, and launched a pharmaceutical-compliant Facebook Messenger HPV education chatbot across 5 APAC markets (Vietnam, Malaysia, Indonesia, Thailand, South Korea), driving 2.5–2.7x messaging activity with 60–68% of users in the target demographic.
 3. **The Research Behind an Effie Gold — Electrolux (Ogilvy Singapore):** Synthesized GlobalWebIndex consumer data across 6 APAC markets (19 metrics per market) to surface the fashion-consciousness insight (index 239.6) behind the "Fashion Care" repositioning, supporting market share recovery from 6.5% to 9.7% in two quarters and the 2018 APAC Effie Gold.
+
+## Canonical Profile & Links
+
+- [Marcus Tan (marcothesis) Home](https://www.marcothesis.com/): Portfolio, Singapore SME fractional CMO advisory, and APAC case studies.
+- [Current Focus & Engagement Paths](https://www.marcothesis.com/#focus): Fractional CMO advisory (Singapore SMEs / APAC) and Doorfront website rebuild scope.
+- [Selected Career Case Studies](https://www.marcothesis.com/#work): Mastercard Advisors, MSD Gardasil 9, and Electrolux APAC outcomes.
+- [Contact](https://www.marcothesis.com/#contact): Direct enquiry path via marcus@marcothesis.com.
+- [LinkedIn Profile](https://www.linkedin.com/in/marcustkh/): Career history and professional connections.
