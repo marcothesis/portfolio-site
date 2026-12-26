@@ -171,6 +171,33 @@ test('SEO, Open Graph, Twitter Card, JSON-LD, and crawl files are complete and c
   assert.match(read('robots.txt'), /Sitemap:\s*https:\/\/www\.marcothesis\.com\/sitemap\.xml/);
   assert.match(read('sitemap.xml'), /<loc>https:\/\/www\.marcothesis\.com\/<\/loc>/);
   const llms = read('llms.txt');
+  const firstH2Idx = llms.search(/^##\s+/m);
+  assert.ok(firstH2Idx > 0, 'llms.txt must contain an H2 link section after the intro info block');
+  const introBlock = llms.slice(0, firstH2Idx);
+  assert.match(introBlock, /^-\s+\*\*Location:\*\*\s+Singapore \(APAC\)\s*$/m, 'llms.txt intro block must retain explicit Location bullet before the first H2');
+  assert.match(introBlock, /^-\s+\*\*Contact:\*\*\s+marcus@marcothesis\.com\s*$/m, 'llms.txt intro block must retain explicit Contact bullet before the first H2');
+
+  const h2Body = llms.slice(firstH2Idx);
+  const h2Links = [];
+  for (const line of h2Body.split(/\r?\n/)) {
+    const trimmed = line.trim();
+    if (!trimmed || /^##\s+/.test(trimmed)) continue;
+    const linkMatch = trimmed.match(/^-\s+\[[^\]]+\]\((https:\/\/[^)\s]+)\)(?::\s+\S.*)?$/);
+    assert.ok(linkMatch, `Every non-heading line inside H2 sections must be a standard Markdown link bullet: ${line}`);
+    h2Links.push(linkMatch[1]);
+  }
+  assert.ok(h2Links.length >= 2, 'H2 link section must not be empty');
+  assert.ok(h2Links.includes('https://www.marcothesis.com/'), 'H2 links must include canonical homepage');
+  assert.ok(h2Links.includes('https://www.linkedin.com/in/marcustkh/'), 'H2 links must include LinkedIn profile');
+
+  const htmlIds = new Set([...html.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]));
+  for (const dest of h2Links) {
+    const parsed = new URL(dest);
+    if (parsed.origin === 'https://www.marcothesis.com' && parsed.hash) {
+      const anchor = parsed.hash.slice(1);
+      assert.ok(htmlIds.has(anchor), `llms.txt H2 link anchor #${anchor} must exist in index.html`);
+    }
+  }
   assert.match(llms, /https:\/\/www\.marcothesis\.com\//);
   assert.match(llms, /marcus@marcothesis\.com/);
   assert.match(llms, /2-Week Commercial Growth Audit/);
